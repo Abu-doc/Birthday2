@@ -1,0 +1,135 @@
+/* ---------- GLOBAL ---------- */
+body {
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  overflow: hidden;
+}
+
+/* ---------- PAGE 1 ---------- */
+.page1 {
+  background: linear-gradient(135deg, #d8b4fe, #fbcfe8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+  text-align: center;
+}
+
+.text-container h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 8vw;
+  color: white;
+  text-shadow: 0 0 25px #a855f7;
+  transition: opacity 1s ease;
+}
+
+.hidden { opacity: 0; display: none; }
+
+#teddy {
+  margin-top: 5vw;
+  text-align: center;
+  cursor: pointer;
+}
+#teddy img {
+  width: 35vw;
+  max-width: 140px;
+  animation: bounce 1s infinite;
+}
+#teddy p {
+  color: #6b21a8;
+  font-weight: bold;
+  font-size: 4vw;
+  margin-top: 2vw;
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+/* ---------- PAGE 2 ---------- */
+
+.page2 {
+  background: radial-gradient(circle, #1a1a2e, #000000);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start; /* keep top-to-bottom flow */
+  min-height: 100vh;           /* allow content taller than viewport */
+  width: 100%;
+  overflow-y: auto;             /* allow vertical scrolling */
+  padding-top: 4vw;
+  box-sizing: border-box;
+}
+
+.slideshow-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: 9vw;
+  color: #d8b4fe;
+  text-shadow: 0 0 25px #9333ea;
+  margin-bottom: 4vw;
+  z-index: 10;
+}
+
+.slideshow-container {
+  position: relative;
+  width: 90%;
+  max-width: 350px;
+  height: auto;
+  aspect-ratio: 1/1;
+  overflow: visible;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 4vw;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.slideshow-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  position: absolute;
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.slideshow-container img.show {
+  opacity: 1;
+  transform: scale(1.03);
+}
+
+.final-message {
+  width: 90%;
+  text-align: center;
+  font-size: 4vw;
+  color: #d8b4fe;
+  text-shadow: 0 0 15px #9333ea;
+  z-index: 20;
+  margin-bottom: 4vw; /* add some spacing for scroll */
+}
+
+.final-message h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 6vw;
+  margin-bottom: 2vw;
+}
+
+.final-message p {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 4vw;
+}
+
+
+/* ---------- RESPONSIVE TWEAKS ---------- */
+@media only screen and (max-width: 400px) {
+  .text-container h1 { font-size: 10vw; }
+  .slideshow-title { font-size: 10vw; }
+  .slideshow-container { width: 90%; max-width: 250px; aspect-ratio: 1/1; }
+  .final-message h2 { font-size: 7vw; }
+  .final-message p { font-size: 5vw; }
+}
